@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "truetube": {
+      "type": "http",
+      "url": "https://truetube.chat/claude/mcp"
+    }
+  }
+}

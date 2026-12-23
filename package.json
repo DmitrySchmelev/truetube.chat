@@ -1,0 +1,28 @@
+{
+  "name": "truetube.chat",
+  "version": "1.0.0",
+  "description": "Discovery client and Claude connection settings for the TrueTube.Chat MCP service.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://truetube.chat/en/claude",
+  "mcpName": "io.github.DmitrySchmelev/truetube.chat",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": "./src/discover.mjs",
+  "scripts": {
+    "test": "node --test test/discovery.test.mjs",
+    "discover": "node bin/discover.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DmitrySchmelev/truetube.chat.git"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "test/",
+    "examples/",
+    "server.json"
+  ]
+}

@@ -19,16 +19,44 @@ TrueTube.Chat summarizes public videos, posts and articles, checks individual cl
 
 The first three successful checks are free, once per person, with no card required. The allowance is shared across linked channels. If you need more checks, [open the subscription section](https://truetube.chat/en/#plans) and select **Pricing** to see available plans and local prices. Connect the same account in Claude to use its credits.
 
-## What you can do
+## Connect in Claude Code
 
-| Task | Tool |
-| --- | --- |
-| Check a link | `fact_check_link` |
-| Read the findings and sources | `get_fact_check_result` |
-| Display the check as a card | `show_fact_check_card` |
-| Check remaining allowance | `get_truetube_balance` |
+Use the [Claude Code HTTP setup](https://code.claude.com/docs/en/mcp) in the project where you want the connector.
 
-This page documents the hosted Claude connector. Other clients may use different sign-in flows. ChatGPT has [separate instructions](https://truetube.chat/en/chatgpt). Never paste tokens, access links or private conversations into public issues.
+```sh
+claude mcp add --transport http truetube https://truetube.chat/claude/mcp
+```
+
+Open `/mcp`, select TrueTube.Chat and complete sign-in when prompted. For a shared project configuration, merge the `truetube` entry in [examples/claude-code.mcp.json](examples/claude-code.mcp.json) into the project’s `.mcp.json` under `mcpServers`. Use one setup method per project and keep credentials out of configuration files.
+
+**Compatibility.** This endpoint accepts OAuth redirects for Claude and Claude Code. Other clients, including Cursor, may be able to list the tools. Discovery alone gives them no access to accounts or checks. This project provides no independent sign-in flow, API key or token relay.
+
+## Available tools
+
+| Tool | Purpose | Starts a new check |
+| --- | --- | --- |
+| `get_truetube_balance` | Read the connected account’s available checks and credits. | No |
+| `fact_check_link` | Submit one public link and receive a check ID. | Yes |
+| `get_fact_check_result` | Read a report by ID. If pending, reuse the same ID. | No |
+| `show_fact_check_card` | Display a completed report in the client. | No |
+
+When checking a link, TrueTube.Chat receives the URL and the requested language. A translation request can include translated text. Keep private documents, personal links and signed URLs out of requests. See [privacy](https://truetube.chat/en/privacy), [terms](https://truetube.chat/en/terms) and [disconnect Claude](https://truetube.chat/oauth/disconnect/claude).
+
+## Inspect the tool catalog
+
+The discovery client uses Node.js 22 or later with no third-party dependencies. Connecting Claude does not require installing this client. To run the offline tests from the repository root, use
+
+```sh
+node --test test/discovery.test.mjs
+```
+
+Tests use local fixtures. To explicitly contact the public endpoint without logging in, use
+
+```sh
+node bin/discover.mjs --live
+```
+
+The live command sends `initialize`, `notifications/initialized` and `tools/list` over [Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports). It prints the endpoint, negotiated protocol version and tool names. It never submits a link, starts a check or requests account data. A sign-in challenge, unsupported protocol version or change to the expected catalog stops the command.
 
 ## Read a worked example
 
@@ -44,4 +72,10 @@ This page documents the hosted Claude connector. Other clients may use different
 
 [About TrueTube.Chat](https://truetube.chat/en/about) · [Privacy](https://truetube.chat/en/privacy) · [Terms](https://truetube.chat/en/terms) · [Support](mailto:support@truetube.chat)
 
-Operated by A.G. High-Vision Property Limited. This repository contains the public connection guide and server description only.
+## Registry and license
+
+[TrueTube.Chat in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=truetube) · [Server description](server.json)
+
+The registry identifier is `io.github.DmitrySchmelev/truetube.chat`. The [MIT license](LICENSE) covers the client, configuration and documentation in this repository. TrueTube.Chat runs the hosted service separately under its [terms](https://truetube.chat/en/terms). This package does not grant service credits or rights to the TrueTube.Chat brand.
+
+Operated by A.G. High-Vision Property Limited.
