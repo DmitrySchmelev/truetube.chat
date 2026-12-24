@@ -9,12 +9,13 @@ TrueTube.Chat summarizes public videos, posts and articles, checks individual cl
 ## Supported links and platforms
 
 - [YouTube videos and Shorts](https://truetube.chat/en/youtube-fact-checker), [TikTok videos](https://truetube.chat/en/tiktok-fact-checker) and [Instagram Reels](https://truetube.chat/en/instagram-reels-fact-checker)
-- [Podcast videos and interviews](https://truetube.chat/en/podcast-fact-checker), including speech without captions when clear audio is accessible
-- [News articles, blogs and public social posts](https://truetube.chat/en/news-fact-checker)
+- [Podcast videos and interviews](https://truetube.chat/en/podcast-fact-checker), including [speech without captions](https://truetube.chat/en/fact-check-video-without-subtitles) when clear audio is accessible
+- [News articles and blogs](https://truetube.chat/en/news-fact-checker)
+- Public posts on [X (Twitter)](https://truetube.chat/en/x-twitter-fact-checker), [Threads](https://truetube.chat/en/threads-fact-checker), [Facebook](https://truetube.chat/en/facebook-fact-checker) and [Telegram channels](https://truetube.chat/en/telegram-post-fact-checker)
 
 Use the original public URL. Private, deleted, region-restricted or login-only material can be unavailable. A missing source leaves a claim open. [TrueScore](https://truetube.chat/en/how-it-works#truescore) weighs the evidence for the claims in the report. A central claim carries twice the weight of a supporting detail.
 
-Use the hosted MCP connector in [Claude](https://claude.ai/directory/truetube) or Claude Code. For a check without MCP, open the [website](https://truetube.chat/) or use [Telegram](https://truetube.chat/en/telegram-fact-check-bot).
+Use the hosted MCP connector in [Claude](https://claude.ai/directory/truetube) or [Claude Code](https://truetube.chat/en/fact-checking-mcp-server). For a check without MCP, open the [website](https://truetube.chat/) or use [Telegram](https://truetube.chat/en/telegram-fact-check-bot).
 
 ## Example prompts for Claude
 
@@ -90,9 +91,12 @@ The live command sends `initialize`, `notifications/initialized` and `tools/list
 
 - [Did the gravitational wave reach Louisiana first?](https://truetube.chat/en/ligo-first-signal) Follow the podcast timestamps and compare the statement with observatory data.
 - [How much did DART change the asteroid’s orbit?](https://truetube.chat/en/dart-asteroid-orbit) Compare the early announcement with later measurements.
+- [Can you hear the word “a” in Armstrong’s first words on the Moon?](https://truetube.chat/en/apollo-11-first-words) Compare the NASA notes with an acoustic study.
 - [How TrueScore works](https://truetube.chat/en/how-it-works#truescore) Review the weights, score limits and a numerical example.
 
 ## Usar em português
+
+[Guia do servidor MCP](https://truetube.chat/pt/servidor-mcp-checagem) · [Vídeos sem legendas](https://truetube.chat/pt/checar-video-sem-legendas) · [Exemplo da Apollo 11](https://truetube.chat/pt/primeiras-palavras-apollo-11)
 
 [Conecte o TrueTube.Chat ao Claude](https://truetube.chat/pt/claude) e envie um link público. As três primeiras verificações concluídas são gratuitas, sem cartão. Veja as [checagens públicas](https://truetube.chat/pt/checagens) ou abra a seção de [assinatura](https://truetube.chat/pt/#plans) para consultar os preços disponíveis.
 
@@ -102,7 +106,7 @@ The live command sends `initialize`, `notifications/initialized` and `tools/list
 
 ## Registry and license
 
-[TrueTube.Chat in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=truetube) · [Server description](server.json) · [Glama connector](https://glama.ai/mcp/connectors/io.github.DmitrySchmelev/truetube.chat)
+[Verified server on Glama](https://glama.ai/mcp/servers/DmitrySchmelev/truetube.chat) · [TrueTube.Chat in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=truetube) · [Server description](server.json) · [Glama connector](https://glama.ai/mcp/connectors/io.github.DmitrySchmelev/truetube.chat)
 
 The registry identifier is `io.github.DmitrySchmelev/truetube.chat`. The [MIT license](LICENSE) covers the client, configuration and documentation in this repository. TrueTube.Chat runs the hosted service separately under its [terms](https://truetube.chat/en/terms). This package does not grant service credits or rights to the TrueTube.Chat brand.
 
