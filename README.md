@@ -2,9 +2,39 @@
 
 **AI Video & News Fact Checker by Link**
 
-[Check a public link](https://truetube.chat/en/?utm_source=github&utm_medium=referral&utm_campaign=connector) · [See example reports](https://truetube.chat/en/reports) · [Explore plans](https://truetube.chat/en/#plans) · [Português do Brasil](https://truetube.chat/pt/)
+[https://truetube.chat/](https://truetube.chat/) · [See example reports](https://truetube.chat/en/reports) · [Explore plans](https://truetube.chat/en/#plans) · [Português do Brasil](https://truetube.chat/pt/)
 
 TrueTube.Chat summarizes public videos, posts and articles, checks individual claims and links to the evidence it finds. A report can leave a claim unresolved. A high score cannot certify the authenticity of a recording.
+
+## Supported links and platforms
+
+- [YouTube videos and Shorts](https://truetube.chat/en/youtube-fact-checker), [TikTok videos](https://truetube.chat/en/tiktok-fact-checker) and [Instagram Reels](https://truetube.chat/en/instagram-reels-fact-checker)
+- [Podcast videos and interviews](https://truetube.chat/en/podcast-fact-checker), including speech without captions when clear audio is accessible
+- [News articles, blogs and public social posts](https://truetube.chat/en/news-fact-checker)
+
+Use the original public URL. Private, deleted, region-restricted or login-only material can be unavailable. A missing source leaves a claim open. [TrueScore](https://truetube.chat/en/how-it-works#truescore) weighs the evidence for the claims in the report. A central claim carries twice the weight of a supporting detail.
+
+Use the hosted MCP connector in [Claude](https://claude.ai/directory/truetube) or Claude Code. For a check without MCP, open the [website](https://truetube.chat/) or use [Telegram](https://truetube.chat/en/telegram-fact-check-bot).
+
+## Example prompts for Claude
+
+**Check your allowance without spending credits**
+
+> How many free checks and credits do I have left in TrueTube.Chat? Only check my balance.
+
+**Verify a public video** · Starts a check and may use credits.
+
+> Use TrueTube.Chat to check https://youtu.be/x7X9w_GIm1s and summarize the video. What inspired the name Python? Link to the original source for that claim and flag any missing evidence.
+
+**Check a news article** · Starts a check and may use credits.
+
+> Use TrueTube.Chat to check https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/ and explain which orbit NASA measured. Include the publication date and the uncertainty in the reported change.
+
+**Follow up on a pending check**
+
+> Retrieve my previous TrueTube.Chat result using the same check ID. Show the report and the sources behind the main claim. Do not start another check.
+
+You can also read the [Python report](https://truetube.chat/en/python-name-and-history) and [DART report](https://truetube.chat/en/dart-asteroid-orbit) without starting a check.
 
 ## Connect in Claude
 
@@ -14,8 +44,6 @@ TrueTube.Chat summarizes public videos, posts and articles, checks individual cl
 
 2. Select **Connect** and sign in to your TrueTube.Chat account. Check the requested access before you approve it. The connector uses the Model Context Protocol over Streamable HTTP.
 3. Ask Claude how many free TrueTube.Chat checks you have left. To start a check, send a public link and specify the claim you want to examine.
-
-> Check this public interview with TrueTube.Chat. Which claims have primary sources? Show what the evidence leaves uncertain.
 
 The first three successful checks are free, once per person, with no card required. The allowance is shared across linked channels. If you need more checks, [open the subscription section](https://truetube.chat/en/#plans) and select **Pricing** to see available plans and local prices. Connect the same account in Claude to use its credits.
 
@@ -74,7 +102,7 @@ The live command sends `initialize`, `notifications/initialized` and `tools/list
 
 ## Registry and license
 
-[TrueTube.Chat in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=truetube) · [Server description](server.json)
+[TrueTube.Chat in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=truetube) · [Server description](server.json) · [Glama connector](https://glama.ai/mcp/connectors/io.github.DmitrySchmelev/truetube.chat)
 
 The registry identifier is `io.github.DmitrySchmelev/truetube.chat`. The [MIT license](LICENSE) covers the client, configuration and documentation in this repository. TrueTube.Chat runs the hosted service separately under its [terms](https://truetube.chat/en/terms). This package does not grant service credits or rights to the TrueTube.Chat brand.
 
